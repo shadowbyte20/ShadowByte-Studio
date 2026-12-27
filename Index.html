@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #240046, #9d4edd, #ff7096);
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    color: white;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+h1 {
+    margin: 15px 0;
+    font-size: 32px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.highlight {
+    font-size: 19px;
+    font-weight: bold;
+    color: #ffe0ed;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: white;
+    color: #c02670;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+    animation: appear 0.7s ease;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+
+    <h1>I'm Sorry!</h1>
+
+    <p class="highlight">
+        Hey, I have something to tell you...
+    </p>
+
+    <p>
+        I know I've been really busy these past few days
+        and haven't been able to give you the time and
+        attention you deserve.
+    </p>
+
+    <p>
+        But please don't think that I am ignoring you.
+        Sometimes things get hectic, and I get caught
+        up with everything.
+    </p>
+
+    <p>
+        I never wanted you to feel unimportant or
+        forgotten. I'm genuinely sorry if my busy
+        schedule made you feel that way.
+    </p>
+
+    <p class="highlight">
+        You deserve my time, care and attention. ❤️
+    </p>
+
+    <button onclick="showMessage()">
+        Open My Heart 💌
+    </button>
+
+    <div id="message">
+        <h2>One More Thing 🥺</h2>
+        <p>
+            I can't promise that every day will be perfect,
+            but I can promise to communicate better and
+            make more time for us.
+        </p>
+        <p><b>Please forgive me? ❤️</b></p>
+        <p>With love, yours ❤️</p>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️","💗","💕","💖","🩷"][
+        Math.floor(Math.random() * 5)
+    ];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
